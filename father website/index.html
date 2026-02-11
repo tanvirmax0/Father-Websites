@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Md Shohel Rana | Professional Profile</title>
+<style>
+/* ---------------- BODY & GENERAL ---------------- */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #0d1b2a;
+    transition: background 0.5s, color 0.5s;
+}
+
+/* ---------------- NAVIGATION ---------------- */
+nav{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav button{
+    background: #0d1b2a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+nav button:hover{
+    transform: scale(1.1);
+    background: #1e293b;
+}
+
+/* ---------------- HERO ---------------- */
+.hero{
+    text-align: center;
+    padding: 120px 20px 80px 20px;
+}
+
+.hero h1{
+    font-size: 50px;
+    margin: 0;
+}
+
+.hero p{
+    font-size: 20px;
+    color: #555;
+}
+
+/* ---------------- CONTAINER & CARDS ---------------- */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.card{
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.6s ease, transform 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Show cards when visible */
+.card.visible{
+    opacity:1;
+    transform: translateY(0);
+}
+
+/* ---------------- PHOTO ---------------- */
+.card img{
+    width:100%;
+    max-width:400px;
+    border-radius:12px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.card img:hover{
+    transform: scale(1.05);
+}
+
+/* ---------------- FOOTER ---------------- */
+footer{
+    text-align:center;
+    padding:30px;
+    color:#555;
+}
+
+/* ---------------- DARK & GREY THEMES ---------------- */
+body.dark{
+    background: #0d1b2a;
+    color: white;
+}
+body.grey{
+    background: #7e7e7e;
+    color: white;
+}
+
+/* ---------------- PHOTO MODAL ---------------- */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:200;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+}
+.modal img{
+    max-width:90%;
+    max-height:80%;
+    border-radius:10px;
+}
+.modal span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+}
+.quote{
+    font-style:italic;
+    margin-top:15px;
+    color:#ffb347;
+    text-align:center;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------------- NAVIGATION BUBBLE BUTTONS ---------------- -->
+<nav>
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('bn')">বাংলা</button>
+    <button onclick="setTheme('light')">Light</button>
+    <button onclick="setTheme('dark')">Dark</button>
+    <button onclick="setTheme('grey')">Grey</button>
+</nav>
+
+<!-- ---------------- HERO ---------------- -->
+<div class="hero">
+    <h1>Md Shohel Rana</h1>
+    <p>Manager at Habitus Fashion LTD</p>
+</div>
+
+<!-- ---------------- MAIN CONTENT ---------------- -->
+<div class="container">
+
+<div class="card">
+<h2>👤 About</h2>
+<p id="about-text">
+Md Shohel Rana is a dedicated and hardworking professional currently serving as Manager at Habitus Fashion LTD.
+His life story represents struggle, patience, and success.
+</p>
+</div>
+
+<div class="card">
+<h2>📖 Life Journey</h2>
+<p id="journey-text">
+He was born into a very poor family and had to start working at the age of 10. Despite financial struggles and limited education, he worked tirelessly to build a better life.
+</p>
+</div>
+
+<div class="card">
+<h2>💼 Experience</h2>
+<p id="experience-text">
+He has been working in the office sector for over 11 years and now holds the position of Manager at Habitus Fashion LTD. His dedication and honesty earned him this respected role.
+</p>
+</div>
+
+<div class="card">
+<h2>🏆 Award / Promotion</h2>
+<img id="award-img" src="father-award.jpg" alt="Md Shohel Rana getting promoted">
+<p id="award-text">
+A proud moment when he got promoted to Manager at Habitus Fashion LTD.
+</p>
+<p class="quote">"Hard work beats talent when talent doesn’t work hard." 💪</p>
+</div>
+
+<div class="card">
+<h2>📍 Current Status</h2>
+<p id="current-text">
+Currently working successfully as a Manager with income over 100,000 BDT, supporting his family with pride.
+</p>
+</div>
+
+</div>
+
+<!-- ---------------- FOOTER ---------------- -->
+<footer>
+<p>Created with pride by his son ❤️</p>
+</footer>
+
+<!-- ---------------- PHOTO MODAL ---------------- -->
+<div id="modal" class="modal">
+  <span onclick="closeModal()">&times;</span>
+  <img id="modal-img" src="">
+</div>
+
+<!-- ---------------- JAVASCRIPT ---------------- -->
+<script>
+// ---------------- LANGUAGE SWITCHER ----------------
+const texts = {
+    en:{
+        about: "Md Shohel Rana is a dedicated and hardworking professional currently serving as Manager at Habitus Fashion LTD. His life story represents struggle, patience, and success.",
+        journey: "He was born into a very poor family and had to start working at the age of 10. Despite financial struggles and limited education, he worked tirelessly to build a better life.",
+        experience: "He has been working in the office sector for over 11 years and now holds the position of Manager at Habitus Fashion LTD. His dedication and honesty earned him this respected role.",
+        award: "A proud moment when he got promoted to Manager at Habitus Fashion LTD.",
+        current: "Currently working successfully as a Manager with income over 100,000 BDT, supporting his family with pride."
+    },
+    bn:{
+        about: "মোঃ শাহেল রানা একজন পরিশ্রমী ও নিবেদিত পেশাদার, বর্তমানে Habitus Fashion LTD-এ ম্যানেজার হিসেবে কাজ করছেন। তাঁর জীবন গল্প সংগ্রাম, ধৈর্য এবং সাফল্যের প্রতীক।",
+        journey: "তিনি খুবই দরিদ্র পরিবারে জন্মগ্রহণ করেছিলেন এবং মাত্র ১০ বছর বয়সে কাজ শুরু করেছিলেন। আর্থিক সমস্যার কারণে শিক্ষার সুযোগ পাননি। তবুও তিনি কঠোর পরিশ্রম করে উন্নতির পথে এগিয়েছেন।",
+        experience: "তিনি অফিস খাতে ১১ বছরের বেশি সময় ধরে কাজ করছেন এবং বর্তমানে Habitus Fashion LTD-এ ম্যানেজার পদে কর্মরত। তাঁর নিষ্ঠা ও সততা তাঁকে এই সম্মানজনক অবস্থানে পৌঁছিয়েছে।",
+        award: "ম্যানেজার পদে পদোন্নতি পাওয়ার একটি গর্বের মুহূর্ত।",
+        current: "বর্তমানে সফলভাবে ম্যানেজার হিসেবে কাজ করছেন এবং পরিবারের জন্য গর্বের সঙ্গে সহায়তা করছেন।"
+    }
+};
+
+function setLanguage(lang){
+    document.getElementById('about-text').innerText = texts[lang].about;
+    document.getElementById('journey-text').innerText = texts[lang].journey;
+    document.getElementById('experience-text').innerText = texts[lang].experience;
+    document.getElementById('award-text').innerText = texts[lang].award;
+    document.getElementById('current-text').innerText = texts[lang].current;
+}
+
+// ---------------- THEME SWITCHER FIX ----------------
+function setTheme(theme){
+    document.body.classList.remove('dark','grey');
+    if(theme==='dark') document.body.classList.add('dark');
+    if(theme==='grey') document.body.classList.add('grey');
+}
+
+// ---------------- SCROLL ANIMATION ----------------
+window.addEventListener('scroll', function(){
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card=>{
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+            card.classList.add('visible');
+        }
+    });
+});
+window.addEventListener('load', function(){
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card=>{
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+            card.classList.add('visible');
+        }
+    });
+});
+
+// ---------------- PHOTO MODAL ----------------
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const awardImg = document.getElementById('award-img');
+
+awardImg.onclick = function(){
+    modal.style.display = "flex";
+    modalImg.src = this.src;
+}
+
+function closeModal(){
+    modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>
